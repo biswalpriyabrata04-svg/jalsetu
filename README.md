@@ -10,16 +10,17 @@ Built and designed by **Biswal Priyabrata** (Nahiadia, Odisha) · Python + FastA
 
 ## Live demo
 
-**https://jalsetu.onrender.com** *(deployed on Render — first visit after idle may take ~30 s to wake on the free plan)*
+**https://jalsetu-rfyf.onrender.com** *(deployed on Render — first visit after idle may take ~30 s to wake on the free plan)*
 
-One-click demo access on the landing page (or sign in with the email/password):
+One-click customer demo on the landing page (or sign in with):
 
 | Side | Email | Password |
 | --- | --- | --- |
-| Customer | `demo@jalsetu.app` | `Demo@1234` |
-| Shop owner (admin) | `admin@jalsetu.app` | `Admin@1234` |
+| Customer (demo) | `demo@jalsetu.app` | `Demo@1234` |
 
-You can also open `/app?demo=citizen` or `/app?demo=admin` to sign in instantly. The owner account is the real admin account — change its password from the avatar menu → **Change password**.
+You can also open `/app?demo=citizen` to sign in as the demo customer instantly.
+
+**Shop owner access is private.** The owner account is not published anywhere on the site or in this repository — only the shop's own owner can sign in with it. The owner can change the password from the avatar menu → **Change password**.
 
 ## The problem
 
