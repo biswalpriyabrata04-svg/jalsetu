@@ -336,6 +336,7 @@ async function citizenOverview() {
         <div class="progress-labels"><span>JalSetu depot</span><span>Your address</span></div>
         <div class="track-facts" style="margin-top:16px">
           <div class="fact"><span>Tanker</span><b>${active.tanker ? esc(active.tanker.name) + ' · ' + esc(active.tanker.reg_no) : '—'}</b></div>
+          ${active.driver && active.driver.name ? `<div class="fact"><span>Delivery driver</span><b>${esc(active.driver.name)}<br><a href="tel:${esc(active.driver.phone || '')}" style="color:var(--aqua-2)">${esc(active.driver.phone || '—')}</a></b></div>` : ''}
           <div class="fact"><span>Slot</span><b>${esc(active.slot)}</b></div>
           <div class="fact"><span>Amount</span><b>${money(active.amount)}</b></div>
           <div class="fact"><span>Delivery OTP</span><b class="mono">${esc(active.otp)}</b></div>
@@ -605,6 +606,7 @@ async function openBookingModal(id) {
       <div class="track-facts">
         <div class="fact"><span>Address</span><b style="white-space:normal">${esc(b.address)}</b></div>
         <div class="fact"><span>Tanker</span><b>${b.tanker ? esc(b.tanker.name) + ' · ' + esc(b.tanker.reg_no) : '—'}</b></div>
+        ${b.driver && b.driver.name ? `<div class="fact"><span>Delivery driver</span><b>${esc(b.driver.name)}<br><a href="tel:${esc(b.driver.phone || '')}" style="color:var(--aqua-2)">${esc(b.driver.phone || '—')}</a></b></div>` : ''}
         <div class="fact"><span>Quantity</span><b>${litres(b.liters)}</b></div>
         <div class="fact"><span>Slot</span><b>${esc(b.slot)}</b></div>
       </div>
@@ -930,6 +932,7 @@ function ownerOrderCard(b) {
           <span>Address: ${esc(b.address)}</span>
           ${phone ? `<span>Phone: <a href="tel:${esc(phone)}" style="color:var(--aqua-2)">${esc(phone)}</a></span>` : ''}
           <span>${b.tanker ? esc(b.tanker.name) + ' · ' + esc(b.tanker.reg_no) : 'No tanker assigned yet'}</span>
+          ${b.driver && b.driver.name ? `<span>Driver: ${esc(b.driver.name)} · <a href="tel:${esc(b.driver.phone || '')}" style="color:var(--aqua-2)">${esc(b.driver.phone || '—')}</a></span>` : ''}
           <span>Payment: ${esc(payLabel)}</span>
         </div>
       </div>
