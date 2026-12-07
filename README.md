@@ -37,7 +37,7 @@ In many Indian towns, water tankers are booked over phone. Prices are negotiated
 - **Backend:** Python 3.12, FastAPI, Uvicorn
 - **Database:** SQLite (WAL, parameterised SQL, seeded demo data)
 - **Auth:** PBKDF2-SHA256 password hashing + JWT (HS256, 7-day tokens), role-based access control
-- **Frontend:** hand-written HTML/CSS/JS, Leaflet + Esri World Dark Gray map tiles, Chart.js
+- **Frontend:** hand-written HTML/CSS/JS, Leaflet + Google Maps road tiles, Chart.js
 - **Deploy:** Render Blueprint (`render.yaml`), health check at `/healthz`
 
 ## Architecture
