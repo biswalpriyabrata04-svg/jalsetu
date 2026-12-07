@@ -11,7 +11,7 @@ const SIZE_LIST = [1000, 2000, 5000];
 const BASE_PRICE = { 1000: 480, 2000: 850, 5000: 1900 };
 const SLOTS = ['Today 4-6 PM', 'Today 6-8 PM', 'Tomorrow 8-10 AM', 'Tomorrow 4-6 PM'];
 const PAYMENTS = ['UPI', 'Cash on delivery'];
-const OWNER_PAYEE = { name: 'Priyabrata Biswal', phone: '7735911506' };
+const OWNER_PAYEE = { name: 'Priyabrata Biswal', phone: '7735911506', upi_id: '7735911506@ibl' };
 const CATEGORIES = ['Late delivery', 'Quantity short', 'Water quality', 'Billing issue', 'App problem', 'Other'];
 const WARD_AREAS = {
   'Patia': [20.3550, 85.8170], 'Chandrasekharpur': [20.3210, 85.8180],
@@ -575,6 +575,26 @@ async function citizenBookings() {
   });
 }
 
+function paymentStrip(b) {
+  const payee = b.payee || OWNER_PAYEE;
+  if (b.paid) {
+    return `<div class="info-strip"><b class="paid-text">Payment received ✓</b><span class="small muted"> · ${esc(payee.name)} · ${money(b.amount)}${b.paid_at ? ' · ' + fmtDate(b.paid_at) : ''} · not refundable after delivery</span></div>`;
+  }
+  if (b.payment !== 'UPI') {
+    return `<div class="info-strip"><b>Pay cash on delivery · ${money(b.amount)}</b><span class="small muted"> · hand it to the driver after the water arrives</span></div>`;
+  }
+  const link = payee.upi_link;
+  return `<div class="info-strip pay-strip">
+      ${link ? '<div id="upiQr" class="upi-qr"></div>' : ''}
+      <div>
+        <b>Scan to pay ${money(b.amount)} by UPI</b><br>
+        <span class="small muted">${esc(payee.name)} · UPI ${esc(payee.upi_id || payee.phone)}</span><br>
+        ${link ? `<a class="btn btn-primary btn-sm" style="margin-top:6px" href="${esc(link)}">Open UPI app</a>` : ''}
+        <br><span class="small muted">GPay / PhonePe / Paytm — check the name matches before paying. The shop confirms receipt here after the money arrives.</span>
+      </div>
+    </div>`;
+}
+
 async function openBookingModal(id) {
   if (S.trackPoll) { clearInterval(S.trackPoll); S.trackPoll = null; }
   let b;
@@ -611,7 +631,7 @@ async function openBookingModal(id) {
         <div class="fact"><span>Slot</span><b>${esc(b.slot)}</b></div>
       </div>
       ${b.status !== 'cancelled' ? `<div class="otp-strip"><span>Delivery OTP — share with the driver at handover</span><b>${esc(b.otp)}</b></div>` : ''}
-      ${b.status !== 'cancelled' ? `<div class="info-strip"><b>Online payment: UPI to ${esc((b.payee && b.payee.phone) || OWNER_PAYEE.phone)}</b><span class="small muted"> · ${esc((b.payee && b.payee.name) || OWNER_PAYEE.name)} · check the name matches before paying</span></div>` : ''}
+      ${b.status !== 'cancelled' ? paymentStrip(b) : ''}
       <div class="timeline">
         ${timeline.map(([title, sub, done], i) => `<div class="tl-step ${done ? 'done' : ''} ${i === currentIdx + 1 ? 'current' : ''}"><span class="tl-dot">${done ? '✓' : ''}</span><div class="tl-body"><b>${title}</b><span>${sub}</span></div></div>`).join('')}
       </div>
@@ -630,6 +650,11 @@ async function openBookingModal(id) {
         <button class="btn btn-outline btn-sm" data-close>Close</button>
       </div>
     </div>`, { wide: true });
+
+  const qrBox = $('#upiQr');
+  if (qrBox && b.payee && b.payee.upi_link && window.QRCode) {
+    new QRCode(qrBox, { text: b.payee.upi_link, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M });
+  }
 
   if (showMap) {
     if (canTrack && b.track) {
@@ -898,6 +923,7 @@ function ownerButtons(b, compact) {
   if (b.status === 'pending') parts.push(`<button class="${cls}" data-owner="accept" data-id="${b.id}">Accept order</button>`);
   if (b.status === 'assigned') parts.push(`<button class="${cls}" data-owner="start" data-id="${b.id}">Start delivery</button>`);
   if (b.status === 'en_route') parts.push(`<button class="${cls}" data-owner="complete" data-id="${b.id}">Mark delivered</button>`);
+  if (b.payment === 'UPI' && !b.paid && b.status !== 'cancelled') parts.push(`<button class="btn btn-soft btn-sm" data-owner="paid" data-id="${b.id}">Mark paid</button>`);
   if (['pending', 'assigned'].includes(b.status)) parts.push(`<button class="btn btn-danger btn-sm" data-owner="cancel" data-id="${b.id}">Cancel</button>`);
   return parts.join('');
 }
@@ -907,6 +933,15 @@ async function ownerAction(id, action) {
     if (!confirm('Cancel this customer order?')) return;
     try { await api('/bookings/' + id + '/cancel', { method: 'POST' }); closeModal(); toast('Order cancelled.', 'success'); renderPage(); }
     catch (err) { toast(err.message, 'error'); }
+    return;
+  }
+  if (action === 'paid') {
+    try {
+      await api(`/admin/bookings/${id}/paid`, { method: 'POST', body: { paid: true } });
+      closeModal();
+      toast('Payment marked as received. The customer has been notified.', 'success');
+      renderPage();
+    } catch (err) { toast(err.message, 'error'); }
     return;
   }
   const endpoints = { accept: 'accept', start: 'start', complete: 'complete' };
@@ -923,6 +958,7 @@ async function ownerAction(id, action) {
 function ownerOrderCard(b) {
   const phone = b.customer_phone || '';
   const payLabel = b.payment === 'UPI' ? `UPI to ${(b.payee && b.payee.phone) || OWNER_PAYEE.phone}` : (b.payment || '—');
+  const paidBadge = b.status === 'cancelled' ? '' : (b.paid ? ' <span class="paid-chip">PAID ✓</span>' : ' <span class="unpaid-chip">UNPAID</span>');
   return `<div class="booking-card" style="cursor:default">
     <div class="bc-top"><span class="bc-code mono">${esc(b.code)} · ${fmtDate(b.created_at)}</span>${chip(b.status)}</div>
     <div class="bc-main">
@@ -933,7 +969,7 @@ function ownerOrderCard(b) {
           ${phone ? `<span>Phone: <a href="tel:${esc(phone)}" style="color:var(--aqua-2)">${esc(phone)}</a></span>` : ''}
           <span>${b.tanker ? esc(b.tanker.name) + ' · ' + esc(b.tanker.reg_no) : 'No tanker assigned yet'}</span>
           ${b.driver && b.driver.name ? `<span>Driver: ${esc(b.driver.name)} · <a href="tel:${esc(b.driver.phone || '')}" style="color:var(--aqua-2)">${esc(b.driver.phone || '—')}</a></span>` : ''}
-          <span>Payment: ${esc(payLabel)}</span>
+          <span>Payment: ${esc(payLabel)}${paidBadge}</span>
         </div>
       </div>
       <div class="bc-amount">${money(b.amount)}</div>
