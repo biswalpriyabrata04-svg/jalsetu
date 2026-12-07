@@ -271,7 +271,7 @@ h1, h2, h3, h4 { font-family: var(--font-d); font-weight: 700; letter-spacing: -
 .auth-panel > div > p.muted { font-size: 13.5px; margin-bottom: 22px; }
 .divider { display: flex; align-items: center; gap: 12px; margin: 22px 0 16px; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.demo-btns { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .demo-btn { padding: 11px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 2px; align-items: center; transition: .2s; }
 .demo-btn b { font-size: 12.5px; }
 .demo-btn span { font-size: 10px; color: var(--faint); }
@@ -566,7 +566,7 @@ tr:hover td { background: rgba(255, 255, 255, .02); }
   .stat { padding: 18px 20px; }
   .stat b { font-size: 24px; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-  .demo-btns { grid-template-columns: 1fr 1fr; }
+  .demo-btns { grid-template-columns: 1fr; }
   .size-grid { grid-template-columns: 1fr; }
   .fleet-grid { grid-template-columns: 1fr; }
   .track-facts { grid-template-columns: 1fr 1fr; }
