@@ -144,8 +144,8 @@ function baseMap(elId, center, zoom = 12.6) {
   if (!el) return null;
   if (S.maps[elId]) { S.maps[elId].remove(); delete S.maps[elId]; }
   const map = L.map(el, { zoomControl: false, attributionControl: false }).setView(center, zoom);
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 16
+  L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'], maxZoom: 20, attribution: '© Google'
   }).addTo(map);
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   S.maps[elId] = map;

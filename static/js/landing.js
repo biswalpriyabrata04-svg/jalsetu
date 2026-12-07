@@ -51,7 +51,7 @@
   function initMap(fleet) {
     if (!map) {
       map = L.map("landingMap", { zoomControl: false, attributionControl: false, scrollWheelZoom: false }).setView([20.296, 85.805], 12.4);
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
+      L.tileLayer("https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", { subdomains: ["mt0", "mt1", "mt2", "mt3"], maxZoom: 20, attribution: "© Google" }).addTo(map);
       Object.entries(WARD_COORDS).forEach(([name, coords]) => {
         L.circleMarker(coords, { radius: 5, color: "#22d3ee", weight: 1.5, fillColor: "#22d3ee", fillOpacity: 0.25 }).addTo(map)
           .bindTooltip(name, { direction: "top", className: "map-label" });
