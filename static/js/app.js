@@ -11,7 +11,7 @@ const SIZE_LIST = [1000, 2000, 5000];
 const BASE_PRICE = { 1000: 480, 2000: 850, 5000: 1900 };
 const SLOTS = ['Today 4-6 PM', 'Today 6-8 PM', 'Tomorrow 8-10 AM', 'Tomorrow 4-6 PM'];
 const PAYMENTS = ['UPI', 'Cash on delivery'];
-const OWNER_PAYEE = { name: 'Biswal Water Services', phone: '7735911506' };
+const OWNER_PAYEE = { name: 'Priyabrata Biswal', phone: '7735911506' };
 const CATEGORIES = ['Late delivery', 'Quantity short', 'Water quality', 'Billing issue', 'App problem', 'Other'];
 const WARD_AREAS = {
   'Patia': [20.3550, 85.8170], 'Chandrasekharpur': [20.3210, 85.8180],
