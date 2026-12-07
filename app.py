@@ -154,6 +154,10 @@ def booking_dict(row, with_track=True):
         }
         data["customer_name"] = row["customer_name"] if "customer_name" in row.keys() else None
         data["customer_phone"] = row["customer_phone"] if "customer_phone" in row.keys() else None
+        data["driver"] = None if not row["tanker_id"] else {
+            "name": row["driver_name"] if "driver_name" in row.keys() else None,
+            "phone": row["driver_phone"] if "driver_phone" in row.keys() else None,
+        }
 
     if with_track and row["status"] in ("assigned", "en_route", "delivered"):
         total = max(1, row["total_min"])
@@ -182,10 +186,12 @@ def booking_dict(row, with_track=True):
 
 BOOKING_SELECT = """
 SELECT b.*, t.name AS tanker_name, t.reg_no AS tanker_reg, t.capacity_l AS tanker_capacity,
-       t.hue AS tanker_hue, u.name AS customer_name, u.phone AS customer_phone
+       t.hue AS tanker_hue, u.name AS customer_name, u.phone AS customer_phone,
+       d.name AS driver_name, d.phone AS driver_phone
 FROM bookings b
 LEFT JOIN tankers t ON t.id = b.tanker_id
 LEFT JOIN users u ON u.id = b.user_id
+LEFT JOIN users d ON d.id = t.owner_id
 """
 
 
