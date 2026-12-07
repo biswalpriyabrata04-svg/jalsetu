@@ -3,6 +3,9 @@ import json
 import math
 import os
 import re
+import threading
+import urllib.parse
+import urllib.request
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
@@ -24,6 +27,41 @@ DEMO_ACCOUNTS = {
     "citizen": "demo@jalsetu.app",
     "driver": "driver@jalsetu.app",
 }
+
+# Owner's real UPI ID (IDFC First Bank handle). Override with OWNER_UPI_ID if it ever changes.
+OWNER_UPI_ID = os.environ.get("OWNER_UPI_ID", "7735911506@ibl").strip()
+# Optional free WhatsApp alert via CallMeBot (https://www.callmebot.com/blog/free-api-whatsapp-messages/).
+WHATSAPP_ALERT_PHONE = os.environ.get("WHATSAPP_ALERT_PHONE", "+917735911506").strip()
+CALLMEBOT_APIKEY = os.environ.get("CALLMEBOT_APIKEY", "").strip()
+
+
+def upi_link(amount: int, code: str):
+    if not OWNER_UPI_ID:
+        return None
+    query = urllib.parse.urlencode({
+        "pa": OWNER_UPI_ID,
+        "pn": PAYEE["name"],
+        "am": f"{amount:.2f}",
+        "cu": "INR",
+        "tn": f"JalSetu {code}",
+    })
+    return "upi://pay?" + query
+
+
+def whatsapp_alert(text: str):
+    if not CALLMEBOT_APIKEY:
+        return
+
+    def _send():
+        try:
+            query = urllib.parse.urlencode({
+                "phone": WHATSAPP_ALERT_PHONE, "text": text, "apikey": CALLMEBOT_APIKEY,
+            })
+            urllib.request.urlopen("https://api.callmebot.com/whatsapp.php?" + query, timeout=12)
+        except Exception:
+            pass
+
+    threading.Thread(target=_send, daemon=True).start()
 
 
 @asynccontextmanager
@@ -87,6 +125,10 @@ class ComplaintIn(BaseModel):
     booking_id: int | None = None
 
 
+class PaidIn(BaseModel):
+    paid: bool = True
+
+
 class PasswordIn(BaseModel):
     current: str
     new: str = Field(min_length=8, max_length=72)
@@ -142,10 +184,16 @@ def booking_dict(row, with_track=True):
         "distance_km": row["distance_km"], "slot": row["slot"], "payment": row["payment"],
         "otp": row["otp"], "created_at": row["created_at"], "started_at": row["started_at"],
         "delivered_at": row["delivered_at"], "rating": row["rating"], "review": row["review"],
+        "paid": bool(row["paid"]) if "paid" in row.keys() else False,
+        "paid_at": row["paid_at"] if "paid_at" in row.keys() else None,
         "tanker_id": row["tanker_id"],
         "origin": {"lat": row["origin_lat"], "lng": row["origin_lng"]},
         "dest": {"lat": row["dest_lat"], "lng": row["dest_lng"]},
-        "payee": PAYEE,
+        "payee": {
+            **PAYEE,
+            "upi_id": OWNER_UPI_ID or None,
+            "upi_link": upi_link(row["amount"], row["code"]) if row["payment"] == "UPI" else None,
+        },
     }
     if "tanker_name" in row.keys():
         data["tanker"] = None if not row["tanker_id"] else {
@@ -416,6 +464,11 @@ def create_booking(payload: BookingIn, user=Depends(current_user)):
                    f"{code}: {payload.liters:,} L for {payload.ward} — {payload.address.strip()}. Accept it from your order desk.")
         conn.commit()
         row = get_booking(conn, cur.lastrowid)
+        whatsapp_alert(
+            f"New JalSetu order {code}: {payload.liters:,} L for {payload.ward} — "
+            f"₹{q['total']:,}. {payload.address.strip()}. "
+            f"Customer: {user['name']} ({user['phone']}). Payment: {payload.payment}."
+        )
         return booking_dict(row)
     finally:
         conn.close()
@@ -728,6 +781,27 @@ def admin_complete_booking(booking_id: int, user=Depends(current_user)):
     conn = db.get_conn()
     try:
         return _finish_trip(conn, get_booking(conn, booking_id))
+    finally:
+        conn.close()
+
+
+@app.post("/api/admin/bookings/{booking_id}/paid")
+def admin_mark_paid(booking_id: int, payload: PaidIn, user=Depends(current_user)):
+    require_role(user, "admin")
+    conn = db.get_conn()
+    try:
+        row = get_booking(conn, booking_id)
+        if row["status"] == "cancelled":
+            raise HTTPException(400, "Cancelled orders don't need payment.")
+        conn.execute(
+            "UPDATE bookings SET paid=?, paid_at=? WHERE id=?",
+            (1 if payload.paid else 0, db.iso(now_utc()) if payload.paid else None, booking_id),
+        )
+        if payload.paid:
+            notify(conn, row["user_id"], "Payment received",
+                   f"{row['code']}: the shop confirmed your payment of ₹{row['amount']:,}. Thank you!")
+        conn.commit()
+        return booking_dict(get_booking(conn, booking_id))
     finally:
         conn.close()
 

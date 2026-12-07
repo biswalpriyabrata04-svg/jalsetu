@@ -60,6 +60,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     created_at TEXT NOT NULL,
     started_at TEXT,
     delivered_at TEXT,
+    paid INTEGER NOT NULL DEFAULT 0,
+    paid_at TEXT,
     rating INTEGER,
     review TEXT
 );
@@ -114,6 +116,11 @@ def init_db():
     conn = get_conn()
     try:
         conn.executescript(SCHEMA)
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(bookings)").fetchall()}
+        if "paid" not in cols:
+            conn.execute("ALTER TABLE bookings ADD COLUMN paid INTEGER NOT NULL DEFAULT 0")
+        if "paid_at" not in cols:
+            conn.execute("ALTER TABLE bookings ADD COLUMN paid_at TEXT")
         conn.commit()
         count = conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"]
         if count == 0:
@@ -249,5 +256,7 @@ def seed(conn):
             "INSERT INTO complaints (user_id,booking_id,category,message,status,created_at) VALUES (?,?,?,?,?,?)",
             (user_id, booking_id, category, message, status, iso(now - timedelta(days=rnd.randint(1, 5)))),
         )
+
+    conn.execute("UPDATE bookings SET paid=1, paid_at=delivered_at WHERE status='delivered'")
 
     conn.commit()

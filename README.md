@@ -75,6 +75,7 @@ Open http://127.0.0.1:8000. The database is created and seeded on first start (`
 | POST | `/api/bookings/{id}/cancel` · `/rate` | cancel before pickup, rate after delivery |
 | POST | `/api/account/password` | change your own password |
 | POST | `/api/admin/bookings/{id}/accept` · `/start` · `/complete` | owner order lifecycle (assign tanker → deliver) |
+| POST | `/api/admin/bookings/{id}/paid` | owner confirms the UPI payment arrived (notifies the customer) |
 | POST | `/api/driver/bookings/{id}/start` · `/complete` | staff trip lifecycle (internal tooling) |
 | GET | `/api/driver/summary` | online state, earnings, queue, active trip |
 | GET | `/api/admin/overview` | KPIs, order queue with customer details, 7-day series, ward demand, complaints |
@@ -88,11 +89,24 @@ Open http://127.0.0.1:8000. The database is created and seeded on first start (`
 - Built the shop owner's order desk: every order with customer name, phone, address and map, plus accept/start/deliver/cancel actions and 7-day revenue/ward analytics (Chart.js).
 - Shipped to production on Render with a Blueprint, health checks, environment-based secrets and seeded demo data for recruiters.
 
+## Payments
+
+- Online payment is real UPI to the owner's account: **7735911506@ibl (Priyabrata Biswal)**. On a UPI order the customer sees a scannable QR plus an "Open UPI app" link with the exact amount; the owner taps **Mark paid** in the order desk once the money lands, and the customer is notified. Cash-on-delivery orders show a clear "pay the driver at handover" instruction instead.
+- The app never stores card or UPI credentials — only the chosen method and a paid/unpaid flag.
+
+### Optional environment variables (Render → Environment)
+
+| Key | Purpose |
+| --- | --- |
+| `OWNER_UPI_ID` | Override the built-in `7735911506@ibl` if the owner's UPI ID changes |
+| `CALLMEBOT_APIKEY` | Free [CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) key — sends the owner a WhatsApp alert on every new order. To get one, WhatsApp `I allow callmebot to send me messages` to +34 644 51 95 23 |
+| `WHATSAPP_ALERT_PHONE` | Destination number for those alerts (default `+917735911506`) |
+| `DB_PATH` | Point at a persistent disk (paid plan) so orders survive restarts |
+
 ## Notes
 
-- Online payment is a UPI instruction to the owner's account: **7735911506 (Priyabrata Biswal)**; the app stores only the chosen method (UPI or cash), never card or UPI credentials.
 - Render free tier sleeps after ~15 minutes idle; the first request wakes it in 30–60 s.
-- SQLite is reseeded on each deploy (demo data), so the site always looks alive for a demo.
+- On the free plan SQLite lives on ephemeral disk, so orders are reseeded (demo data) on each deploy/restart. For permanent order history, upgrade the service and mount a disk at `/var/data` with `DB_PATH=/var/data/jalsetu.db` — the code already reads that variable.
 - Personal credits appear in the footer and About dialog: **Biswal Priyabrata, Nahiadia, Odisha** — dedicated to **Mrutunjay Biswal** and **Mansi Biswal**.
 
 ## License
