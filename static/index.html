@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JalSetu — Book water tankers, tracked live</title>
+  <meta name="description" content="JalSetu is a transparent water tanker booking network for Indian cities. Upfront pricing, verified tankers, OTP-secured delivery and live GPS tracking." />
+  <meta name="author" content="Biswal Priyabrata" />
+  <meta name="theme-color" content="#050d18" />
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="landing">
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4C16 4 7 14.2 7 20.2C7 25.4 11 29 16 29C21 29 25 25.4 25 20.2C25 14.2 16 4 16 4Z" fill="url(#lg1)"/>
+            <path d="M12 20.5C12 22.6 13.7 24.3 15.8 24.3" stroke="#04121f" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="21.5" cy="13" r="2.2" fill="#04121f" opacity=".35"/>
+            <defs><linearGradient id="lg1" x1="7" y1="4" x2="25" y2="29"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="brand-word">Jal<span>Setu</span><small>water, tracked</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#demo">Demo access</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="/app">Sign in</a>
+        <a class="btn btn-primary" href="/app?demo=citizen">Book water <span aria-hidden="true">→</span></a>
+      </div>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="badge live"><span class="dot"></span> Live in Bhubaneswar · Summer 2026</span>
+          <h1>Water tankers,<br /><span class="grad">without the guesswork.</span></h1>
+          <p class="lede">
+            Book a verified tanker in under a minute, know the exact price before you pay,
+            and watch it arrive on a live map. JalSetu replaces phone-call chaos with a
+            transparent water delivery network built for Indian cities.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="/app?demo=citizen">Book a tanker <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline btn-lg" href="#how">See how it works</a>
+          </div>
+          <div class="hero-trust">
+            <div class="avatars" aria-hidden="true"><span style="--h:190">SM</span><span style="--h:265">MP</span><span style="--h:35">KJ</span><span style="--h:140">RB</span></div>
+            <p><b id="heroDeliveries">—</b> deliveries completed · <b id="heroRating">4.8</b>★ average rating</p>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="track-card">
+            <div class="track-head">
+              <span class="live-pill"><span class="dot"></span> LIVE TRIP</span>
+              <span class="mono" id="heroCode">JL-8XQ2</span>
+            </div>
+            <div class="track-canvas">
+              <svg viewBox="0 0 420 240" class="route-svg">
+                <defs>
+                  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M28 0H0V28" fill="none" stroke="rgba(120,175,255,.09)" stroke-width="1"/>
+                  </pattern>
+                  <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#60a5fa"/>
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="240" fill="url(#grid)"/>
+                <path id="heroRoute" d="M42 196 C110 176, 120 108, 196 96 S330 82, 378 44" fill="none" stroke="url(#routeGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 8" class="route-dash"/>
+                <circle cx="42" cy="196" r="7" fill="#0f2137" stroke="#22d3ee" stroke-width="2"/>
+                <text x="42" y="220" fill="#6f8fb4" font-size="10" font-family="Inter">DEPOT</text>
+                <circle cx="378" cy="44" r="8" fill="#0f2137" stroke="#34d399" stroke-width="2"/>
+                <text x="344" y="30" fill="#6f8fb4" font-size="10" font-family="Inter">YOUR HOME</text>
+                <g>
+                  <circle r="9" fill="#22d3ee" opacity=".25" class="pulse-ring"/>
+                  <circle r="5.5" fill="#67e8f9"/>
+                  <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#heroRoute"/></animateMotion>
+                </g>
+              </svg>
+              <div class="eta-bubble"><span>ETA</span><b>12 min</b></div>
+              <div class="chip-float chip-a">Verified tanker</div>
+              <div class="chip-float chip-b">OTP secured</div>
+            </div>
+            <div class="track-foot">
+              <div class="track-tanker">
+                <span class="tanker-badge" style="--h:190">≈</span>
+                <div><b>Mahanadi</b><span>OD-02-CD-5678 · 2,000 L</span></div>
+              </div>
+              <div class="track-price"><b>₹1,032</b><span>fixed price</span></div>
+            </div>
+          </div>
+          <div class="hero-glow"></div>
+        </div>
+      </div>
+
+      <div class="container stat-band reveal">
+        <div class="stat"><b id="statDeliveries">—</b><span>litres delivered</span></div>
+        <div class="stat"><b id="statTankers">—</b><span>verified tankers</span></div>
+        <div class="stat"><b id="statWards">8</b><span>wards covered</span></div>
+        <div class="stat"><b id="statRating">—</b><span>average rating</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">How it works</span>
+          <h2>From dry tap to full tank in three steps</h2>
+          <p>No phone calls, no bargaining, no “tanker is coming, sir”. Every step is visible to you.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card reveal">
+            <span class="step-no">01</span>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M7 8l-2 5h4L7 8Zm10 0-2 5h4l-2-5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Pick your size, get a price</h3>
+            <p>Choose 1,000 L, 2,000 L or 5,000 L. JalSetu shows the water charge, delivery charge, GST and ETA before you confirm.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-no">02</span>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Watch it come to you</h3>
+            <p>The shop accepts your order and assigns a verified tanker. Follow it on the live map with a running ETA right until it reaches your gate.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-no">03</span>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 7 9.5 17.5 4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Verify with OTP, then rate</h3>
+            <p>Share your 4-digit OTP only when the water arrives. Approve the delivery, download the invoice and rate the service.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Why JalSetu</span>
+          <h2>Built for the realities of water delivery</h2>
+          <p>Summer shortages, opaque tanker pricing and “is it even coming?” anxiety — solved with software, not promises.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <span class="f-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>Live GPS-style tracking</h3>
+            <p>Every active trip is plotted against a real Bhubaneswar map with progress, ETA and a moving tanker marker.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="19" cy="16" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>Upfront, itemised pricing</h3>
+            <p>Water + distance + GST, calculated server-side. What you see at booking is what you pay. No meter games.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 3 8.6 7 10 4-1.4 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Verified fleet</h3>
+            <p>Each tanker carries a registration number, capacity and public rating. Availability is toggled by the driver, not a call centre.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg></span>
+            <h3>OTP-secured handover</h3>
+            <p>A 4-digit code is generated per booking. Delivery is only marked complete when the tanker is actually at your gate.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h3>City-level analytics</h3>
+            <p>The water desk sees ward demand, litres delivered, revenue and complaints on one command centre dashboard.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="f-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v3m0 10v3M4 12h3m10 0h3M6.3 6.3l2.1 2.1m7.2 7.2 2.1 2.1m0-11.4-2.1 2.1m-7.2 7.2-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+            <h3>Owner-run operations</h3>
+            <p>Your shop sees every order with the customer's name, phone and map location — then accepts, dispatches and closes it from one console.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Coverage</span>
+          <h2>Eight wards. One water desk.</h2>
+          <p>JalSetu currently operates across Bhubaneswar — from Patia to Old Town.</p>
+        </div>
+        <div class="coverage-grid reveal">
+          <div class="coverage-map">
+            <div class="map-shell" id="landingMap" aria-label="Map of covered wards"></div>
+            <div class="coverage-note"><span class="dot"></span> Live fleet positions · updates every 30 s</div>
+          </div>
+          <div class="coverage-list">
+            <div class="ward-chips" id="wardChips"></div>
+            <div class="fleet-grid" id="fleetGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Demo access</span>
+          <h2>Two sides. One water desk.</h2>
+          <p>Customers book from the app. The shop owner runs every order — with customer details visible only on the owner's side.</p>
+        </div>
+        <div class="demo-grid two">
+          <article class="demo-card reveal">
+            <span class="role-chip" style="--h:190">Customer</span>
+            <h3>Sourav Mohapatra</h3>
+            <p>Book a tanker, watch Mahanadi move on the map, pay, rate and raise a complaint — never seeing anyone else's order.</p>
+            <ul><li>Live booking tracking</li><li>Price calculator</li><li>Invoices &amp; ratings</li></ul>
+            <a class="btn btn-primary" href="/app?demo=citizen">Enter as customer</a>
+          </article>
+          <article class="demo-card reveal">
+            <span class="role-chip" style="--h:35">Shop owner</span>
+            <h3>Biswal Water Services</h3>
+            <p>See every incoming order with the customer's name, phone and location, then accept, dispatch and resolve it yourself.</p>
+            <ul><li>Live order queue</li><li>Customer contact &amp; map</li><li>Fleet, revenue &amp; complaints</li></ul>
+            <a class="btn btn-outline" href="/app?demo=admin">Open the order console</a>
+          </article>
+        </div>
+        <p class="tiny-note">Customer sign-in: <span class="mono">demo@jalsetu.app</span> / <span class="mono">Demo@1234</span> · Shop owner: <span class="mono">admin@jalsetu.app</span> / <span class="mono">Admin@1234</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <span class="brand-mark small">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4C16 4 7 14.2 7 20.2C7 25.4 11 29 16 29C21 29 25 25.4 25 20.2C25 14.2 16 4 16 4Z" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="7" y1="4" x2="25" y2="29"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs></svg>
+          </span>
+          <span class="brand-word">Jal<span>Setu</span></span>
+        </a>
+        <p class="footer-tag">Transparent water delivery for Indian cities.<br />Built as a full-stack engineering project in Odisha.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <a href="/app?demo=citizen">Customer app</a>
+        <a href="/app?demo=admin">Shop owner console</a>
+        <a href="/healthz">Service health</a>
+      </div>
+      <div>
+        <h4>Stack</h4>
+        <p class="stack-chips"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>JWT</span><span>Leaflet</span><span>Chart.js</span></p>
+      </div>
+      <div>
+        <h4>Credits</h4>
+        <p class="credits">Designed &amp; built by <b>Biswal Priyabrata</b><br />Nahiadia, Odisha<br /><span class="muted">Dedicated to Mrutunjay Biswal &amp; Mansi Biswal</span></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> JalSetu · A demonstration civic-tech product</span>
+      <span class="mono">v1.0 · Bhubaneswar pilot</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/js/landing.js"></script>
+</body>
+</html>
