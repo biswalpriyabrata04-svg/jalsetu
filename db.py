@@ -135,7 +135,7 @@ def seed(conn):
         ("Ramesh Behera", "driver@jalsetu.app", "9876500006", "Drive@1234", "driver", "Patia", 160),
         ("Bijay Sahu", "bijay@jalsetu.app", "9876500007", "Drive@1234", "driver", "Khandagiri", 140),
         ("Sanjay Pradhan", "sanjay@jalsetu.app", "9876500010", "Drive@1234", "driver", "Chandrasekharpur", 96),
-        ("Biswal Water Services", "admin@jalsetu.app", "9876500008", "Admin@1234", "admin", "Patia", 205),
+        ("Biswal Water Services", "owner@jalsetu.app", "7735911506", "Jalsetu@Owner2026", "admin", "Patia", 205),
     ]
     for name, email, phone, password, role, ward, hue in users:
         conn.execute(
