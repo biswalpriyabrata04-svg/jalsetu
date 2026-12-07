@@ -90,7 +90,7 @@ Open http://127.0.0.1:8000. The database is created and seeded on first start (`
 
 ## Notes
 
-- Online payment is a UPI instruction to the owner's account: **7735911506 (Biswal Water Services)**; the app stores only the chosen method (UPI or cash), never card or UPI credentials.
+- Online payment is a UPI instruction to the owner's account: **7735911506 (Priyabrata Biswal)**; the app stores only the chosen method (UPI or cash), never card or UPI credentials.
 - Render free tier sleeps after ~15 minutes idle; the first request wakes it in 30–60 s.
 - SQLite is reseeded on each deploy (demo data), so the site always looks alive for a demo.
 - Personal credits appear in the footer and About dialog: **Biswal Priyabrata, Nahiadia, Odisha** — dedicated to **Mrutunjay Biswal** and **Mansi Biswal**.

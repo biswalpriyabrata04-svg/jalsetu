@@ -25,7 +25,7 @@ HANDLING_MIN = 8
 SIM_SPEED = 8.0         # demo accelerates trips 8x so tracking is visible
 
 PAYMENTS = ["UPI", "Cash on delivery"]
-PAYEE = {"name": "Biswal Water Services", "phone": "7735911506", "upi_label": "UPI · 7735911506"}
+PAYEE = {"name": "Priyabrata Biswal", "phone": "7735911506", "upi_label": "UPI · 7735911506"}
 SLOTS = ["Today 4-6 PM", "Today 6-8 PM", "Tomorrow 8-10 AM", "Tomorrow 4-6 PM"]
 COMPLAINT_CATEGORIES = ["Late delivery", "Quantity short", "Water quality", "Billing issue", "App problem", "Other"]
 
