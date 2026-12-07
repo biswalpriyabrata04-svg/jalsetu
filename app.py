@@ -23,7 +23,6 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 DEMO_ACCOUNTS = {
     "citizen": "demo@jalsetu.app",
     "driver": "driver@jalsetu.app",
-    "admin": "admin@jalsetu.app",
 }
 
 
